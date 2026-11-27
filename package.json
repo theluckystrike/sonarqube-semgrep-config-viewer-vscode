@@ -1,0 +1,332 @@
+{
+  "name": "zovo-sonarqube-semgrep-config-viewer",
+  "displayName": "SonarQube & Semgrep Viewer",
+  "description": "Inspect sonar-project.properties, .semgrep.yml, .snyk and codeql-config.yml offline in VS Code: SAST rule matrix, exclusion blind-spots and scanner security audit.",
+  "version": "0.1.0",
+  "publisher": "zovo",
+  "license": "MIT",
+  "icon": "icon.png",
+  "galleryBanner": {
+    "color": "#0F172A",
+    "theme": "dark"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/theluckystrike/sonarqube-semgrep-config-viewer-vscode"
+  },
+  "bugs": {
+    "url": "https://github.com/theluckystrike/sonarqube-semgrep-config-viewer-vscode/issues"
+  },
+  "homepage": "https://github.com/theluckystrike/sonarqube-semgrep-config-viewer-vscode#readme",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Other",
+    "Visualization"
+  ],
+  "keywords": [
+    "sonarqube",
+    "sonarlint",
+    "semgrep",
+    "snyk",
+    "codeql",
+    "sast",
+    "security",
+    "viewer"
+  ],
+  "main": "./src/extension.js",
+  "activationEvents": [
+    "onUri",
+    "onCustomEditor:zovo-sonarview.viewer"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": true
+  },
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "zovo-sonarview.viewer",
+        "displayName": "SonarQube & Semgrep Viewer",
+        "selector": [
+          {
+            "filenamePattern": "sonar-project.properties"
+          },
+          {
+            "filenamePattern": ".semgrep.yml"
+          },
+          {
+            "filenamePattern": ".semgrep.yaml"
+          },
+          {
+            "filenamePattern": "semgrep.yml"
+          },
+          {
+            "filenamePattern": "semgrep.yaml"
+          },
+          {
+            "filenamePattern": ".snyk"
+          },
+          {
+            "filenamePattern": "codeql-config.yml"
+          },
+          {
+            "filenamePattern": "codeql-config.yaml"
+          }
+        ],
+        "priority": "default"
+      }
+    ],
+    "commands": [
+      {
+        "command": "zovoSonarview.openWith",
+        "title": "Open in SonarQube & Semgrep Viewer",
+        "category": "SonarQube & Semgrep Viewer",
+        "icon": "$(shield)"
+      },
+      {
+        "command": "zovoSonarview.openSample",
+        "title": "Open the Sample SonarQube File",
+        "category": "SonarQube & Semgrep Viewer"
+      },
+      {
+        "command": "zovoSonarview.openWalkthrough",
+        "title": "Get Started",
+        "category": "SonarQube & Semgrep Viewer"
+      },
+      {
+        "command": "zovoSonarview.moreViewers",
+        "title": "More free tools by Zovo",
+        "category": "SonarQube & Semgrep Viewer"
+      },
+      {
+        "command": "zovoSonarview.supportDeveloper",
+        "title": "Support the developer",
+        "category": "SonarQube & Semgrep Viewer"
+      },
+      {
+        "command": "zovoSonarview.auditSastConfig",
+        "title": "Audit SAST & scanner security (Pro, 1 free try)",
+        "category": "SonarQube & Semgrep Viewer"
+      },
+      {
+        "command": "zovoSonarview.diffSastConfigs",
+        "title": "Compare two SAST configs (Pro, 1 free try)",
+        "category": "SonarQube & Semgrep Viewer"
+      },
+      {
+        "command": "zovoSonarview.exportSastInventory",
+        "title": "Export SAST config inventory (Pro, 1 free try)",
+        "category": "SonarQube & Semgrep Viewer"
+      },
+      {
+        "command": "zovoSonarview.zovoPro.auditSastConfig",
+        "title": "Zovo Pro: Audit SAST & scanner security"
+      },
+      {
+        "command": "zovoSonarview.zovoPro.diffSastConfigs",
+        "title": "Zovo Pro: Compare two SAST configs"
+      },
+      {
+        "command": "zovoSonarview.zovoPro.exportSastInventory",
+        "title": "Zovo Pro: Export SAST config inventory"
+      },
+      {
+        "command": "zovoSonarview.zovoTitle.auditSastConfig",
+        "title": "Zovo Pro: Audit SAST & scanner security"
+      },
+      {
+        "command": "zovoSonarview.zovoTitle.diffSastConfigs",
+        "title": "Zovo Pro: Compare two SAST configs"
+      },
+      {
+        "command": "zovoSonarview.zovoTitle.exportSastInventory",
+        "title": "Zovo Pro: Export SAST config inventory"
+      },
+      {
+        "command": "zovoSonarview.getPro",
+        "title": "Get Zovo Pro (USD 19 once, all Zovo extensions)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoSonarview.payWithPayPal",
+        "title": "Pay for Zovo Pro with PayPal (USD 19, team of 5 USD 59)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoSonarview.unlockWithSponsors",
+        "title": "I already paid: activate with GitHub Sponsors",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoSonarview.enterLicenseKey",
+        "title": "Enter Zovo Pro license key",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoSonarview.removeLicense",
+        "title": "Remove Zovo Pro from this editor",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoSonarview.payByCard",
+        "title": "Pay for Zovo Pro by card (USD 19)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoSonarview.enterKey",
+        "title": "Enter a key",
+        "category": "Zovo Pro"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "zovoSonarview.zovoTitle.auditSastConfig",
+          "when": "activeCustomEditorId == 'zovo-sonarview.viewer' && config.zovoSonarview.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoSonarview.zovoTitle.diffSastConfigs",
+          "when": "activeCustomEditorId == 'zovo-sonarview.viewer' && config.zovoSonarview.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoSonarview.zovoTitle.exportSastInventory",
+          "when": "activeCustomEditorId == 'zovo-sonarview.viewer' && config.zovoSonarview.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "zovoSonarview.openWith",
+          "when": "resourceFilename =~ /^(sonar-project\\.properties|\\.?semgrep\\.ya?ml|\\.snyk|codeql-config\\.ya?ml)$/i && !explorerResourceIsFolder",
+          "group": "navigation@9"
+        },
+        {
+          "command": "zovoSonarview.zovoPro.auditSastConfig",
+          "when": "resourceFilename =~ /^(sonar-project\\.properties|\\.?semgrep\\.ya?ml|\\.snyk|codeql-config\\.ya?ml)$/i && !explorerResourceIsFolder && config.zovoSonarview.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoSonarview.zovoPro.diffSastConfigs",
+          "when": "resourceFilename =~ /^(sonar-project\\.properties|\\.?semgrep\\.ya?ml|\\.snyk|codeql-config\\.ya?ml)$/i && !explorerResourceIsFolder && config.zovoSonarview.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoSonarview.zovoPro.exportSastInventory",
+          "when": "resourceFilename =~ /^(sonar-project\\.properties|\\.?semgrep\\.ya?ml|\\.snyk|codeql-config\\.ya?ml)$/i && !explorerResourceIsFolder && config.zovoSonarview.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "zovoSonarview.auditSastConfig",
+          "when": "config.zovoSonarview.showProTools"
+        },
+        {
+          "command": "zovoSonarview.diffSastConfigs",
+          "when": "config.zovoSonarview.showProTools"
+        },
+        {
+          "command": "zovoSonarview.exportSastInventory",
+          "when": "config.zovoSonarview.showProTools"
+        },
+        {
+          "command": "zovoSonarview.zovoPro.auditSastConfig",
+          "when": "false"
+        },
+        {
+          "command": "zovoSonarview.zovoPro.diffSastConfigs",
+          "when": "false"
+        },
+        {
+          "command": "zovoSonarview.zovoPro.exportSastInventory",
+          "when": "false"
+        },
+        {
+          "command": "zovoSonarview.zovoTitle.auditSastConfig",
+          "when": "false"
+        },
+        {
+          "command": "zovoSonarview.zovoTitle.diffSastConfigs",
+          "when": "false"
+        },
+        {
+          "command": "zovoSonarview.zovoTitle.exportSastInventory",
+          "when": "false"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "SonarQube & Semgrep Viewer",
+      "properties": {
+        "zovoSonarview.maxFileMB": {
+          "type": "number",
+          "default": 16,
+          "minimum": 1,
+          "maximum": 128,
+          "description": "SAST and scanner config files up to this size open in SonarQube & Semgrep Viewer."
+        },
+        "zovoSonarview.pageSize": {
+          "type": "number",
+          "default": 100,
+          "minimum": 20,
+          "maximum": 500,
+          "description": "Parsed SAST rules, exclusions, ignores and security checks shown on one page."
+        },
+        "zovoSonarview.showProTools": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the Zovo Pro tools (security audit, config diff and inventory export) in the Command Palette, the Explorer menu, the editor title menu and the viewer toolbar. Everything free stays visible."
+        },
+        "zovoSonarview.askForRating": {
+          "type": "boolean",
+          "default": true,
+          "description": "Ask once for a store rating after 3 SAST config files open without an error across 2 days. Choosing No thanks never asks again. Nothing is sent anywhere."
+        },
+        "zovoSonarview.showSupportLinks": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the small Rate, More free tools and Zovo Pro links at the bottom of the viewer. Nothing is sent anywhere."
+        },
+        "zovo.sonarview.trial.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the 7-day Zovo Pro trial button in the Pro panel."
+        }
+      }
+    },
+    "walkthroughs": [
+      {
+        "id": "zovoSonarview.start",
+        "title": "Get started with SonarQube & Semgrep Viewer",
+        "description": "Inspect sonar-project.properties, .semgrep.yml, .snyk and codeql-config.yml offline in VS Code.",
+        "steps": [
+          {
+            "id": "open",
+            "title": "Open a SonarQube, Semgrep, Snyk or CodeQL config file",
+            "description": "Click any sonar-project.properties, .semgrep.yml, .snyk or codeql-config.yml file in the Explorer, or run Open in SonarQube & Semgrep Viewer.\n[Open the sample SonarQube file](command:zovoSonarview.openSample)",
+            "media": {
+              "image": "images/screenshot.png",
+              "altText": "A sonar-project.properties file open in the viewer showing scanner properties, exclusion blind-spots and security findings."
+            },
+            "completionEvents": [
+              "onCommand:zovoSonarview.openSample"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "scripts": {
+    "test": "node scripts/test.js",
+    "package": "npx -y @vscode/vsce@3 package --no-dependencies"
+  },
+  "sponsor": {
+    "url": "https://github.com/sponsors/theluckystrike/sponsorships?tier_id=679878"
+  }
+}

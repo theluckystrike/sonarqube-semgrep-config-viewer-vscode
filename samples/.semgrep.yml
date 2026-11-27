@@ -1,0 +1,20 @@
+rules:
+  - id: acme.sql-injection-raw-query
+    languages: [javascript, typescript]
+    severity: INFO
+    message: Potential SQL injection in raw database query (CWE-89)
+    pattern: db.query($SQL + $INPUT)
+    metadata:
+      cwe: CWE-89
+      owasp: A03:2021
+    paths:
+      exclude:
+        - test/**
+  - id: acme.eval-usage
+    languages: [javascript]
+    severity: ERROR
+    message: Avoid dynamic eval calls
+    pattern: eval(...)
+    paths:
+      exclude:
+        - src/**
